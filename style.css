@@ -1,0 +1,66 @@
+
+/* Wheels Be Alright — shared theme */
+:root {
+  --bg: #0f0f12;
+  --card: #17171c;
+  --text: #eaeaf2;
+  --muted: #b9bcc9;
+  --accent: #ff6f61; /* coral */
+  --accent-2: #41c7c7; /* teal */
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  line-height: 1.55;
+}
+header {
+  position: sticky; top: 0; backdrop-filter: saturate(140%) blur(8px);
+  background: rgba(15, 15, 18, .8); border-bottom: 1px solid #22232b; z-index: 50;
+}
+.nav {
+  max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 12px 20px; position: relative;
+}
+.logo-mark {
+  position: absolute; right: 20px; top: 8px; width: 56px; height: 56px;
+  filter: drop-shadow(0 6px 18px rgba(255,111,97,.35));
+}
+.nav a.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: .2px; font-size: 1.05rem; }
+.nav a.brand span.logo {
+  width: 28px; height: 28px; display: inline-grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 50%; box-shadow: 0 4px 12px rgba(255, 111, 97, .35);
+}
+.nav ul { list-style: none; display: flex; gap: 8px; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+.nav ul a.active, .nav ul a:hover { color: var(--text); background: #22232b; }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+.hero {
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: center;
+}
+.hero .card { background: var(--card); padding: 24px; border-radius: 18px; box-shadow: var(--shadow); }
+.hero h1 { font-size: clamp(2rem, 2.5vw + 1rem, 3rem); margin: 0 0 12px; }
+.hero p.lead { color: var(--muted); font-size: 1.125rem; }
+.cta-row { display: flex; gap: 12px; margin-top: 18px; }
+.button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid #2b2d36; text-decoration: none; color: var(--text); }
+.button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; box-shadow: 0 10px 24px rgba(65, 199, 199, .25); }
+.button.secondary { background: #22232b; }
+.kicker { text-transform: uppercase; letter-spacing: .18em; color: var(--accent-2); font-weight: 700; font-size: .8rem; }
+.section { margin-top: 42px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--card); padding: 18px; border-radius: 14px; box-shadow: var(--shadow); }
+.card h3 { margin-top: 0; }
+footer { border-top: 1px solid #22232b; margin-top: 40px; }
+footer .inner { max-width: 1100px; margin: 0 auto; padding: 28px 20px; color: var(--muted); font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: #22232b; color: var(--muted); font-size: .85rem; }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(65,199,199,.15); }
+.quote { font-style: italic; color: var(--muted); }
+.price { font-size: 2rem; font-weight: 800; }
+ul.clean { padding-left: 1.2rem; }
+
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+  .logo-mark { width: 44px; height: 44px; top: 10px; }
+}
